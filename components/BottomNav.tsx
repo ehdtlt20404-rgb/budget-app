@@ -1,14 +1,14 @@
 'use client'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { LayoutDashboard, ArrowLeftRight, BarChart2, Target, RefreshCw } from 'lucide-react'
+import { LayoutDashboard, ArrowLeftRight, BarChart2, Target, PiggyBank } from 'lucide-react'
 
 const NAV = [
   { href: '/', label: '홈', icon: LayoutDashboard },
   { href: '/transactions', label: '내역', icon: ArrowLeftRight },
   { href: '/analysis', label: '분석', icon: BarChart2 },
   { href: '/budget', label: '예산', icon: Target },
-  { href: '/fixed', label: '고정', icon: RefreshCw },
+  { href: '/goals', label: '목표', icon: PiggyBank },
 ]
 
 export default function BottomNav() {

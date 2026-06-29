@@ -47,3 +47,14 @@ export interface FixedExpense {
   created_at: string
   categories?: Category
 }
+
+export interface SavingsGoal {
+  id: string
+  user_id: string
+  title: string
+  target_amount: number
+  current_amount: number
+  emoji: string
+  deadline: string | null
+  created_at: string
+}

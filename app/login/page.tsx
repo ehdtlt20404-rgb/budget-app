@@ -18,16 +18,17 @@ export default function LoginPage() {
     setLoading(true)
     setError('')
 
-    const res = await fetch('/api/auth/get-email', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ username }),
-    })
-    const json = await res.json()
-    if (!res.ok) { setError(json.error || '존재하지 않는 아이디입니다.'); setLoading(false); return }
-
     const supabase = createClient()
-    const { error } = await supabase.auth.signInWithPassword({ email: json.email, password })
+
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('email')
+      .eq('username', username)
+      .maybeSingle()
+
+    if (!profile) { setError('존재하지 않는 아이디입니다.'); setLoading(false); return }
+
+    const { error } = await supabase.auth.signInWithPassword({ email: profile.email, password })
     if (error) {
       setError('비밀번호가 올바르지 않습니다.')
       setLoading(false)

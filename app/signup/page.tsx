@@ -7,6 +7,7 @@ import { Eye, EyeOff } from 'lucide-react'
 
 export default function SignupPage() {
   const router = useRouter()
+  const [name, setName] = useState('')
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [confirm, setConfirm] = useState('')
@@ -52,6 +53,7 @@ export default function SignupPage() {
       id: data.user.id,
       username,
       email: fakeEmail,
+      name: name || null,
     })
 
     if (profileError) {
@@ -92,9 +94,15 @@ export default function SignupPage() {
           </div>
 
           <h2 className="text-2xl font-bold text-gray-900 mb-1">회원가입</h2>
-          <p className="text-sm text-gray-400 mb-8">아이디와 비밀번호를 입력하세요</p>
+          <p className="text-sm text-gray-400 mb-8">무료로 시작하세요</p>
 
           <form onSubmit={handleSignup} className="space-y-4">
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-1.5">이름 (선택)</label>
+              <input type="text" value={name} onChange={e => setName(e.target.value)}
+                className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm bg-white"
+                placeholder="홍길동" />
+            </div>
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-1.5">아이디</label>
               <input type="text" value={username} onChange={e => setUsername(e.target.value)} required autoFocus
